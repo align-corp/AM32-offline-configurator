@@ -1125,7 +1125,6 @@ if ((input_buffer->at(0) == (char)0x01)) {
     } else {
       ui->stuckProtectionBox->setChecked(false);
     }
-    ui->timingAdvanceLCD->display(((input_buffer->at(23))-10)*0.9375);
     ui->timingAdvanceSlider->setValue(input_buffer->at(23));
     ui->pwmFreqSlider->setValue((uint8_t)input_buffer->at(24));
     ui->startupPowerSlider->setValue((uint8_t)input_buffer->at(25));
@@ -1710,43 +1709,74 @@ void Widget::on_initMotor3_2_clicked() { on_initMotor3_clicked(); }
 void Widget::on_initMotor4_2_clicked() { on_initMotor4_clicked(); }
 
 void Widget::on_startupPowerSlider_valueChanged(int value) {
-  ui->startupPowerLCD->display(value);
+  ui->startupPowerLineEdit->setText(QString::number(value));
+}
+void Widget::on_startupPowerLineEdit_editingFinished() {
+  ui->startupPowerSlider->setValue(ui->startupPowerLineEdit->text().toInt());
 }
 
 void Widget::on_timingAdvanceSlider_valueChanged(int value) {
-  ui->timingAdvanceLCD->display((value - 10) * .9375);
+  ui->timingAdvanceLineEdit->setText(QString::number((value - 10) * .9375, 'f', 1));
+}
+void Widget::on_timingAdvanceLineEdit_editingFinished() {
+  ui->timingAdvanceSlider->setValue(
+      qRound(ui->timingAdvanceLineEdit->text().toFloat() / .9375) + 10);
 }
 
 void Widget::on_pwmFreqSlider_valueChanged(int value) {
-  ui->pwmFreqLCD->display(value);
+  ui->pwmFreqLineEdit->setText(QString::number(value));
+}
+void Widget::on_pwmFreqLineEdit_editingFinished() {
+  ui->pwmFreqSlider->setValue(ui->pwmFreqLineEdit->text().toInt());
 }
 
 void Widget::on_motorKVSlider_valueChanged(int value) {
-  ui->motorKVLCD->display((value * 40) + 20);
+  ui->motorKVLineEdit->setText(QString::number((value * 40) + 20));
+}
+void Widget::on_motorKVLineEdit_editingFinished() {
+  ui->motorKVSlider->setValue((ui->motorKVLineEdit->text().toInt() - 20) / 40);
 }
 
 void Widget::on_motorPolesSlider_valueChanged(int value) {
-  ui->motorPolesLCD->display(value);
+  ui->motorPolesLineEdit->setText(QString::number(value));
+}
+void Widget::on_motorPolesLineEdit_editingFinished() {
+  ui->motorPolesSlider->setValue(ui->motorPolesLineEdit->text().toInt());
 }
 
 void Widget::on_beepVolumeSlider_valueChanged(int value) {
-  ui->beepVolumeLCD->display(value);
+  ui->beepVolumeLineEdit->setText(QString::number(value));
+}
+void Widget::on_beepVolumeLineEdit_editingFinished() {
+  ui->beepVolumeSlider->setValue(ui->beepVolumeLineEdit->text().toInt());
 }
 
 void Widget::on_dragBrakeSlider_valueChanged(int value) {
-  ui->dragBrakeLCD->display(value);
+  ui->dragBrakeLineEdit->setText(QString::number(value));
+}
+void Widget::on_dragBrakeLineEdit_editingFinished() {
+  ui->dragBrakeSlider->setValue(ui->dragBrakeLineEdit->text().toInt());
 }
 
 void Widget::on_sineStartupSlider_valueChanged(int value) {
-  ui->sineRangeLCD->display(value);
+  ui->sineRangeLineEdit->setText(QString::number(value));
+}
+void Widget::on_sineRangeLineEdit_editingFinished() {
+  ui->sineStartupSlider->setValue(ui->sineRangeLineEdit->text().toInt());
 }
 
 void Widget::on_sineModePowerSlider_valueChanged(int value) {
-  ui->sineLcd->display(value);
+  ui->sineLineEdit->setText(QString::number(value));
+}
+void Widget::on_sineLineEdit_editingFinished() {
+  ui->sineModePowerSlider->setValue(ui->sineLineEdit->text().toInt());
 }
 
 void Widget::on_runningBrakeStrength_valueChanged(int value) {
-  ui->runningBrakeLcd->display(value);
+  ui->runningBrakeLineEdit->setText(QString::number(value));
+}
+void Widget::on_runningBrakeLineEdit_editingFinished() {
+  ui->runningBrakeStrength->setValue(ui->runningBrakeLineEdit->text().toInt());
 }
 
 void Widget::on_temperatureSlider_valueChanged(int value) {
@@ -2132,7 +2162,6 @@ void Widget::loadConfig(){
         } else {
             ui->stuckProtectionBox->setChecked(false);
         }
-        ui->timingAdvanceLCD->display(((fileBuffer.at(23))-10)*0.9375);
         ui->timingAdvanceSlider->setValue(fileBuffer.at(23));
         ui->pwmFreqSlider->setValue(fileBuffer.at(24));
         ui->startupPowerSlider->setValue((uint8_t)fileBuffer.at(25));

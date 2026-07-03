@@ -158,6 +158,26 @@ private slots:
 
     void on_runningBrakeStrength_valueChanged(int value);
 
+    void on_startupPowerLineEdit_editingFinished();
+
+    void on_timingAdvanceLineEdit_editingFinished();
+
+    void on_pwmFreqLineEdit_editingFinished();
+
+    void on_motorKVLineEdit_editingFinished();
+
+    void on_motorPolesLineEdit_editingFinished();
+
+    void on_beepVolumeLineEdit_editingFinished();
+
+    void on_dragBrakeLineEdit_editingFinished();
+
+    void on_sineRangeLineEdit_editingFinished();
+
+    void on_sineLineEdit_editingFinished();
+
+    void on_runningBrakeLineEdit_editingFinished();
+
     void on_currentSlider_valueChanged(int value);
 
     void on_temperatureSlider_valueChanged(int value);
