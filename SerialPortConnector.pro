@@ -10,6 +10,14 @@ CONFIG(release, debug|release) {
     CONFIG += static
 }
 
+# macOS: Qt 5.15's mkspec links the legacy AGL framework, which Apple removed
+# from recent SDKs (linker fails with "framework 'AGL' not found"). Drop it and
+# silence the newer-SDK-than-Qt-was-tested-with warning.
+macx {
+    CONFIG += sdk_no_version_check
+    QMAKE_LIBS_OPENGL = -framework OpenGL
+}
+
 # The following define makes your compiler emit warnings if you use
 # any Qt feature that has been marked deprecated (the exact warnings
 # depend on your compiler). Please consult the documentation of the
