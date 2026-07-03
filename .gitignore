@@ -1,0 +1,20 @@
+# Out-of-source build output
+/build/
+
+# qmake / Qt generated files (in case of in-source builds)
+Makefile
+*.o
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+qrc_*.cpp
+ui_*.h
+.qmake.stash
+*.app/
+
+# Qt Creator user settings
+*.pro.user
+*.pro.user.*
+
+# macOS
+.DS_Store
