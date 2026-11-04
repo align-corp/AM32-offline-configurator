@@ -2050,9 +2050,24 @@ void Widget::on_saveConfigButton_clicked()
 
 
 
-  QFileDialog::saveFileContent(eeprom_out, "am32_v3_config.bin");
-  qInfo("file written");
-   ui->configFileInfo->setText("Config File Saved");
+  QString saveName = QFileDialog::getSaveFileName(
+      this, tr("Save Config"),
+      "am32_v3_config.bin",
+      tr("Config Files (*.bin)"));
+  if (saveName.isEmpty()) {
+    ui->configFileInfo->setText("Save cancelled");
+    return;
+  }
+
+  QFile outFile(saveName);
+  if (!outFile.open(QIODevice::WriteOnly) ||
+      outFile.write(eeprom_out) != eeprom_out.size()) {
+    ui->configFileInfo->setText("Save failed: " + outFile.errorString());
+    return;
+  }
+  outFile.close();
+  qInfo("file written: %s", qPrintable(saveName));
+  ui->configFileInfo->setText("Saved to " + saveName);
 }
 
 
@@ -2069,13 +2084,22 @@ void Widget::loadConfig(){
     }else{
 
 
-        filename = QFileDialog::getOpenFileName(this, tr("Open File"),
-                                                "c:", tr("All Files (*.bin)"));
+        filename = QFileDialog::getOpenFileName(
+            this, tr("Open Config"),
+            QString(), tr("Config Files (*.bin)"));
+        if (filename.isEmpty()) {
+            ui->configFileInfo->setText("Load cancelled");
+            return;
+        }
         QFile inputFile(filename);
-        inputFile.open(QIODevice::ReadOnly);
-        if(inputFile.isOpen()){
-
-            fileBuffer = inputFile.readAll();
+        if (!inputFile.open(QIODevice::ReadOnly)) {
+            ui->configFileInfo->setText("Load failed: " + inputFile.errorString());
+            return;
+        }
+        fileBuffer = inputFile.readAll();
+        if (fileBuffer.size() < buffer_length) {
+            ui->configFileInfo->setText("Load failed: file too short");
+            return;
         }
     }
     if ((fileBuffer.at(0) == (char)0x01)) {
